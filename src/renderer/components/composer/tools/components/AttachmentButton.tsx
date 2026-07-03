@@ -69,7 +69,7 @@ const useAttachmentToolController = ({ launcher, couldAddImageFile, extensions, 
         label: t('chat.input.upload.attachment'),
         description: '',
         tooltip: isDocumentOnly ? t('chat.input.upload.image_not_supported') : undefined,
-        icon: <Paperclip />,
+        icon: <Paperclip className="text-foreground" strokeWidth={1.6} />,
         suffix: isDocumentOnly ? t('chat.input.upload.document_only') : undefined,
         disabled,
         action: () => {

@@ -78,7 +78,7 @@ const slashCommandsTool = defineTool({
             order: 20 + (index + 1) / 100,
             label: cmd.command,
             description: descriptionKey ? t(descriptionKey, cmd.description || '') : cmd.description || '',
-            icon: <Terminal size={16} />,
+            icon: <Terminal size={16} className="text-foreground" strokeWidth={1.6} />,
             action: ({ inputAdapter }) => {
               insertSlashCommand(cmd.command, actions.onTextChange, inputAdapter)
             }

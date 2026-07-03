@@ -79,7 +79,7 @@ const MiniAppListColumn: FC<Props> = ({ title, count, apps, onToggle, onReorder,
                     <span
                       className="flex size-6 shrink-0 items-center justify-center text-muted-foreground/40"
                       aria-hidden="true">
-                      <Icon className="size-3.5" />
+                      <Icon className="size-3.5" strokeWidth={1.6} />
                     </span>
                   </div>
                 </Tooltip>

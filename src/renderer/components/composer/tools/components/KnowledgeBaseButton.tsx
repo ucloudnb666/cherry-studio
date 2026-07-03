@@ -53,8 +53,7 @@ const useKnowledgeBaseToolController = ({
   disabled,
   disabledReason
 }: Props) => {
-  const { i18n, t } = useTranslation()
-  const language = i18n.resolvedLanguage ?? i18n.language
+  const { t } = useTranslation()
   const { isVisible: isQuickPanelVisible, symbol: quickPanelSymbol, updateList: updateQuickPanelList } = useQuickPanel()
   const { bases: knowledgeBases } = useKnowledgeBases()
   const onSelectRef = useRef(onSelect)
@@ -118,7 +117,7 @@ const useKnowledgeBaseToolController = ({
       label: base.name,
       description: tRef.current('library.config.knowledge.doc_count', { count: base.itemCount ?? 0 }),
       filterText: [base.name, base.id].join(' '),
-      icon: <FileSearch />,
+      icon: <FileSearch className="text-foreground" strokeWidth={1.6} />,
       isSelected: selectedBaseIds.has(base.id),
       action: ({ context, inputAdapter, item }) => {
         const nextSelectedIds = new Set(selectedBasesRef.current.map((selectedBase) => selectedBase.id))
@@ -133,7 +132,7 @@ const useKnowledgeBaseToolController = ({
         closeKnowledgeBasePanelOnNextInput({ context, inputAdapter })
       }
     }))
-  }, [closeKnowledgeBasePanelOnNextInput, configuredBases, language, selectedBaseIds])
+  }, [closeKnowledgeBasePanelOnNextInput, configuredBases, selectedBaseIds])
 
   const knowledgeBaseItems = useMemo(() => buildKnowledgeBaseItems(), [buildKnowledgeBaseItems])
 
@@ -190,7 +189,7 @@ const useKnowledgeBaseToolController = ({
         label: t('chat.input.knowledge_base'),
         description: resolvedDisabledReason ?? '',
         disabledReason: resolvedDisabledReason,
-        icon: <FileSearch />,
+        icon: <FileSearch className="text-foreground" strokeWidth={1.6} />,
         active: isEnabled,
         showInActiveControls: false,
         disabled: isDisabled,

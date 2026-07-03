@@ -11,15 +11,15 @@ import { useCallback, useEffect, useMemo } from 'react'
 const getPermissionModeIcon = (mode: PermissionMode): ReactNode => {
   switch (mode) {
     case 'default':
-      return <Pointer size={18} color="#00b96b" />
+      return <Pointer className="text-foreground" strokeWidth={1.6} />
     case 'plan':
-      return <Route size={18} color="#faad14" />
+      return <Route className="text-foreground" strokeWidth={1.6} />
     case 'acceptEdits':
-      return <FolderPen size={18} color="#52c41a" />
+      return <FolderPen className="text-foreground" strokeWidth={1.6} />
     case 'bypassPermissions':
-      return <RefreshCcw size={18} color="#722ed1" />
+      return <RefreshCcw className="text-foreground" strokeWidth={1.6} />
     default:
-      return <Pointer size={18} color="#00b96b" />
+      return <Pointer className="text-foreground" strokeWidth={1.6} />
   }
 }
 

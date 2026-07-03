@@ -23,7 +23,7 @@ const useGenerateImageToolController = (context) => {
         label: t('chat.input.generate_image'),
         description: '',
         disabledReason: t('chat.input.generate_image_not_supported'),
-        icon: <Image size={18} />,
+        icon: <Image className="text-foreground" strokeWidth={1.6} />,
         active: enabled && isSupported,
         disabled: !isSupported,
         action: handleToggle

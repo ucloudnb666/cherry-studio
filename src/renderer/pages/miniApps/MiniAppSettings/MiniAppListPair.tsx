@@ -25,11 +25,11 @@ const MiniAppListPair: FC<Props> = ({ visible, hidden, hide, show, reorderVisibl
       actions={
         <>
           <Button variant="secondary" size="sm" onClick={swap}>
-            <ArrowLeftRight />
+            <ArrowLeftRight strokeWidth={1.6} />
             {t('common.swap')}
           </Button>
           <Button variant="secondary" size="sm" onClick={reset}>
-            <RotateCcw />
+            <RotateCcw strokeWidth={1.6} />
             {t('common.reset')}
           </Button>
         </>
@@ -45,7 +45,7 @@ const MiniAppListPair: FC<Props> = ({ visible, hidden, hide, show, reorderVisibl
           onReorder={reorderVisible}
           toggleAction="hide"
         />
-        <Separator orientation="vertical" />
+        <Separator orientation="vertical" className="bg-border-subtle" />
         <MiniAppListColumn
           title={t('settings.miniApps.disabled')}
           count={hidden.length}
