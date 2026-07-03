@@ -1,9 +1,13 @@
 import { Alert, Button } from '@cherrystudio/ui'
+import { WindowFrameProvider } from '@renderer/components/chat/shell/WindowFrameContext'
 import { CodeStyleProvider } from '@renderer/components/CodeStyleProvider'
 import { CommandContextKeyProvider, CommandProvider } from '@renderer/components/command'
+import { TITLE_BAR_HEIGHT_CLASS } from '@renderer/components/layout/titleBar'
 import { ThemeProvider } from '@renderer/components/ThemeProvider'
 import TopViewContainer from '@renderer/components/TopView/TopView'
+import { useHasWindowControls, WindowControls } from '@renderer/components/WindowControls'
 import useMacTransparentWindow from '@renderer/hooks/useMacTransparentWindow'
+import useWindowFocus from '@renderer/hooks/useWindowFocus'
 import { useWindowInitData } from '@renderer/hooks/useWindowInitData'
 import i18n from '@renderer/i18n'
 import { routeTree } from '@renderer/routeTree.gen'
@@ -71,8 +75,17 @@ function useSettingsWindowFormControlText() {
 }
 
 function SettingsApp({ initialPath }: { initialPath: string }): React.ReactElement {
-  const shellStyle = { '--navbar-height': '0px', '--settings-width': '200px' } as CSSProperties
   const isMacTransparentWindow = useMacTransparentWindow()
+  const isWindowFocused = useWindowFocus()
+  // Win/Linux settings windows are frameless: draw the min/max/close controls ourselves and
+  // publish their width so the page title bar can reserve the corner (same contract as
+  // SubWindowAppShell). macOS keeps native traffic lights, so the var stays 0.
+  const hasWindowControls = useHasWindowControls()
+  const shellStyle = {
+    '--navbar-height': '0px',
+    '--settings-width': '200px',
+    '--window-controls-width': hasWindowControls ? '138px' : '0px'
+  } as CSSProperties
 
   // Apply form control text size overrides to body so portals (Dialog/Popover/Drawer)
   // rendered outside the settings shell div also get the correct text size.
@@ -86,12 +99,35 @@ function SettingsApp({ initialPath }: { initialPath: string }): React.ReactEleme
             <TopViewContainer>
               <div
                 className={cn(
-                  'flex h-screen w-screen overflow-hidden text-foreground',
+                  // `relative` anchors the Win/Linux window-controls overlay below.
+                  'relative flex h-screen w-screen overflow-hidden text-foreground transition-colors duration-200',
                   settingsWindowFormControlTextClassName,
-                  isMacTransparentWindow ? 'bg-transparent' : 'bg-background'
+                  // Glass only while the window is key — see AppShell.
+                  isMacTransparentWindow && isWindowFocused ? 'bg-sidebar-translucent' : 'bg-sidebar'
                 )}
                 style={shellStyle}>
-                <SettingsWindowRouter initialPath={initialPath} />
+                <WindowFrameProvider
+                  value={{
+                    mode: 'window',
+                    chrome: {
+                      titleLeading: (
+                        <span className="min-w-0 flex-1 truncate font-medium text-[13px] text-foreground/80">
+                          {i18n.t('settings.title')}
+                        </span>
+                      )
+                    }
+                  }}>
+                  <SettingsWindowRouter initialPath={initialPath} />
+                </WindowFrameProvider>
+                {hasWindowControls && (
+                  <div
+                    className={cn(
+                      'absolute top-0 right-0 z-[9999] flex [-webkit-app-region:no-drag]',
+                      TITLE_BAR_HEIGHT_CLASS
+                    )}>
+                    <WindowControls />
+                  </div>
+                )}
               </div>
             </TopViewContainer>
           </CommandProvider>
