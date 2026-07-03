@@ -30,14 +30,6 @@ export function useAppInit() {
     console.timeEnd('init')
   }, [])
 
-  useEffect(() => {
-    void window.api.getDataPathFromArgs().then((dataPath) => {
-      if (dataPath) {
-        void window.navigate({ to: '/settings/data', replace: true })
-      }
-    })
-  }, [])
-
   // [v2] Removed: Redux persistor flush is no longer needed after v2 data refactoring
   // useEffect(() => {
   //   window.electron.ipcRenderer.on(IpcChannel.App_SaveData, async () => {
