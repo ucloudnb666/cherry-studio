@@ -14,6 +14,8 @@ import { useTranslation } from 'react-i18next'
 
 import { SettingDivider, SettingGroup, SettingHelpText, SettingRow, SettingRowTitle, SettingTitle } from '..'
 
+import { BackupV2DevExport } from './BackupV2DevExport'
+
 const logger = loggerService.withContext('LocalBackupSettings')
 
 const LocalBackupSettings: React.FC = () => {
@@ -290,6 +292,7 @@ const LocalBackupSettings: React.FC = () => {
           localBackupDir={resolvedLocalBackupDir}
         />
       </>
+      {import.meta.env.DEV && <BackupV2DevExport />}
     </SettingGroup>
   )
 }
